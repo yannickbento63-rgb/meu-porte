@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valter Ngoca - Portfólio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 18px;
+            background: #ffffff; /* Fundo branco */
+            background-attachment: fixed;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* NAVEGAÇÃO */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(76, 175, 80, 0.95); /* Verde */
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .navbar a {
+            color: rgb(230, 226, 226);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar a:hover {
+            background: rgba(224, 221, 221, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 20px;
+            padding: 20px;
+        }
+
+        /* CARDS */
+        .card {
+            background: #f5f5f5; /* Cinza claro */
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px auto;
+            border: 3px solid #1b831b; /* Verde */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card a {
+            color: #2E7D32; /* Verde escuro */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* CABEÇALHO */
+        .header {
+            text-decoration: dashed;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2E7D32; /* Verde escuro */
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* SOBRE MIM */
+        .sobre-mim {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .foto {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .foto img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 6px solid #4CAF50; /* Verde */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .foto img:hover {
+            transform: scale(1.05);
+        }
+
+        .texto-sobre {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .texto-sobre h1 {
+            color: #2E7D32; /* Verde escuro */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .texto-sobre p {
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        /* TÍTULOS */
+        h2 {
+            color: #2E7D32; /* Verde escuro */
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #4CAF50; /* Verde */
+            padding-bottom: 10px;
+        }
+
+        /* LISTAS */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        li:before {
+            content: "▸";
+            color: #4CAF50; /* Verde */
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        /* GRID PARA COMPETÊNCIAS */
+        .competencias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .competencia-categoria {
+            background: #e8f5e9; /* Verde muito claro */
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50; /* Verde */
+        }
+
+        .competencia-categoria h3 {
+            color: #2E7D32; /* Verde escuro */
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        /* ESTILOS PARA SEÇÃO DE PROJETOS */
+        .projetos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .projeto-card {
+            background: #f5f5f5; /* Cinza claro */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+
+        .projeto-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: #117011; /* Verde */
+        }
+
+        .projeto-imagem {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #4CAF50; /* Verde */
+        }
+
+        .projeto-conteudo {
+            padding: 20px;
+        }
+
+        .projeto-titulo {
+            font-size: 1.3em;
+            color: #2E7D32; /* Verde escuro */
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .projeto-titulo a {
+            color: #2E7D32; /* Verde escuro */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .projeto-titulo a:hover {
+            color: #4CAF50; /* Verde */
+        }
+
+        .projeto-descricao {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .projeto-link {
+            display: inline-block;
+            background: #4CAF50; /* Verde */
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .projeto-link:hover {
+            background: #388E3C; /* Verde mais escuro */
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* CONTACTOS */
+        .contactos {
+            text-align: center;
+        }
+
+        .contactos-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contacto-link {
+            background: #4CAF50; /* Verde */
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contacto-link a {
+            color: white;
+        }
+
+        .contacto-link:hover {
+            background: #388E3C; /* Verde mais escuro */
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        /* BOTÃO VOLTAR AO TOPO */
+        .topo-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4CAF50; /* Verde */
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .topo-btn:hover {
+            background: #388E3C; /* Verde mais escuro */
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .navbar ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .container {
+                margin-top: 120px;
+            }
+            
+            .sobre-mim {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .texto-sobre h1 {
+                text-align: center;
+            }
+            
+            .contactos-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .projetos-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .projeto-card {
+                margin: 0 10px;
+            }
+            
+            .projeto-imagem {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de Navegação -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#formacao">Formação</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#projectos">Projectos</a></li>
+            <li><a href="#competencias">Competências</a></li>
+            <li><a href="#contactos">Contactos</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Cabeçalho -->
+        <div class="header">
+            <h1>Valter Ngoca</h1>
+            <p style="font-size: 1.3em; color: #666;">Técnico de Suporte Informático & Redes</p>
+        </div>
+
+        <!-- Sobre Mim -->
+        <section id="sobre" class="card">
+            <div class="sobre-mim">
+                <div class="foto">
+                    <img src="foto-perfil pequena 300px 2.jpg" alt="Valter Ngoca">
+                </div>
+                <div class="texto-sobre">
+                    <h1>Valter Ngoca</h1>
+                    <p>
+                        Olá! Chamo-me Valter Fernando Ngoca e frequento o curso de suporte informático-CV4 no ITC. 
+                        Tenho grande paixão por informática e redes de computadores, e gosto de aprender coisas novas todos os dias. 
+                        Sou criativo, comunicativo, gosto de desafios e estou sempre aberto a novas oportunidades no mundo da tecnologia.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formação -->
+        <section id="formacao" class="card">
+            <h2>Formação</h2>
+            <ul>
+                <li><strong>Formacao em Electricidade Industrial - CV3</strong><br>ITC - Instituto de Transportes e Comunicações</li>
+                <li><strong>Formação em Suporte Informático - CV4</strong><br>ITC - Instituto de Transportes e Comunicações</li>
+            </ul>
+        </section>
+
+        <!-- Habilidades -->
+        <section id="habilidades" class="card">
+            <h2>Habilidades</h2>
+            <ul>
+                <li>Noções básicas de informática e desenvolvimento web</li>
+                <li>Boa comunicação verbal e escrita</li>
+                <li>Capacidade de resolver problemas complexos de hardware</li>
+                <li>Boa gestão de tempo e organização</li>
+                <li>Capacidade de trabalhar em equipa e colaboração</li>
+            </ul>
+        </section>
+
+        <!-- Projectos -->
+        <section id="projectos" class="card">
+            <h2>Projectos e Experiências</h2>
+            <div class="projetos-grid">
+                <!-- Projeto 1 -->
+                <div class="projeto-card">
+                    <img src="Imagem LAN (1).png" alt="Configuração de Redes Locais" class="projeto-imagem">
+                    <div class="projeto-conteudo">
+                        <h3 class="projeto-titulo">
+                            <a href="Projecto 1.html">Configuração de Redes Locais (LAN)</a>
+                        </h3>
+                        <p class="projeto-descricao">
+                            Implementação completa de infraestrutura de rede em ambiente empresarial, 
+                            incluindo cablagem, configuração de switches e gestão de dispositivos.
+                        </p>
+                        <a href="Projecto 1.html" class="projeto-link">Ver Detalhes</a>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="projeto-card">
+                    <img src="Imagem LAN (2).png" alt="Testes de Comunicação Ping" class="projeto-imagem">
+                    <div class="projeto-conteudo">
+                        <h3 class="projeto-titulo">
+                            <a href="Projecto 2.html">Testes de Comunicação Ping</a>
+                        </h3>
+                        <p class="projeto-descricao">
+                            Diagnóstico e resolução de problemas de conectividade em redes, 
+                            utilizando ferramentas de teste e análise de performance.
+                        </p>
+                        <a href="Projecto 2.html" class="projeto-link">Ver Detalhes</a>
+                    </div>
+                </div>
+
+                <!-- Projeto 3 -->
+                <div class="projeto-card">
+                    <img src="Imagem LAN (3).png" alt="Construção de LAN Escolar" class="projeto-imagem">
+                    <div class="projeto-conteudo">
+                        <h3 class="projeto-titulo">
+                            <a href="Projecto 3.html">Construção de LAN Escolar</a>
+                        </h3>
+                        <p class="projeto-descricao">
+                            Projecto de infraestrutura de rede para instituição educacional, 
+                            focada em segurança e acessibilidade para estudantes e professores.
+                        </p>
+                        <a href="Projecto 3.html" class="projeto-link">Ver Detalhes</a>
+                    </div>
+                </div>
+
+                <!-- Projeto 4 -->
+                <div class="projeto-card">
+                    <img src="Imagem LAN (4).png" alt="Compartilhamento de Recursos" class="projeto-imagem">
+                    <div class="projeto-conteudo">
+                        <h3 class="projeto-titulo">
+                            <a href="Projecto 4.html">Compartilhamento de Recursos em LAN</a>
+                        </h3>
+                        <p class="projeto-descricao">
+                            Configuração de partilhas de ficheiros e impressoras em rede local, 
+                            com gestão de permissões e controlo de acesso.
+                        </p>
+                        <a href="Projecto 4.html" class="projeto-link">Ver Detalhes</a>
+                    </div>
+                </div>
+
+                <!-- Projeto 5 -->
+                <div class="projeto-card">
+                    <img src="Imagem LAN (5).png" alt="Manutenção de LAN em Biblioteca" class="projeto-imagem">
+                    <div class="projeto-conteudo">
+                        <h3 class="projeto-titulo">
+                            <a href="Projecto 5.html">Manutenção de LAN em Biblioteca</a>
+                        </h3>
+                        <p class="projeto-descricao">
+                            Suporte técnico e manutenção preventiva da rede de uma biblioteca, 
+                            garantindo conectividade estável para utilizadores.
+                        </p>
+                        <a href="Projecto 5.html" class="projeto-link">Ver Detalhes</a>
+                    </div>
+                </div>
+
+                <!-- Projecto 6 -->
+                <div class="projeto-card">
+                    <img src="Imagem B.I.png" alt="Configuração de Redes Locais" class="projeto-imagem">
+                    <div class="projeto-conteudo">
+                        <h3 class="projeto-titulo">
+                            <a href="Projecto 6.html">Replica de Bilhete de Identidade</a>
+                        </h3>
+                        <p class="projeto-descricao">
+                            Replica do meu bilhete de identidade utilizando HTML e CSS.
+                        </p>
+                        <a href="Projecto 6.html" class="projeto-link">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competências Técnicas -->
+        <section id="competencias" class="card">
+            <h2>Competências Técnicas</h2>
+            <div class="competencias-grid">
+                <div class="competencia-categoria">
+                    <h3>🖥️ Hardware</h3>
+                    <ul>
+                        <li>Montagem de computadores</li>
+                        <li>Reparação de hardware</li>
+                        <li>Manutenção preventiva</li>
+                    </ul>
+                </div>
+                <div class="competencia-categoria">
+                    <h3>💻 Software</h3>
+                    <ul>
+                        <li>Instalação de Windows/Linux</li>
+                        <li>HTML & CSS básico</li>
+                        <li>Pacote Office</li>
+                    </ul>
+                </div>
+                <div class="competencia-categoria">
+                    <h3>🌐 Redes</h3>
+                    <ul>
+                        <li>Configuração de redes</li>
+                        <li>Protocolos TCP/IP</li>
+                        <li>Resolução de problemas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contactos -->
+        <section id="contactos" class="card">
+            <h2>Contactos</h2>
+            <div class="contactos-links">
+                <a href="mailto:valterfernandesngoca@gmail.com" class="contacto-link">📧 Email</a>
+                <a href="tel:+258855250793" class="contacto-link">📞 Telefone</a>
+                <a href="https://wa.me/258855250793" class="contacto-link" target="_blank">💬 WhatsApp</a>
+                <a href="https://www.instagram.com/ngoca_valter" class="contacto-link" target="_blank">📷 Instagram</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Botão Voltar ao Topo -->
+    <button class="topo-btn" onclick="topoFunction()">↑</button>
+
+    <script>
+        // Botão voltar ao topo
+        function topoFunction() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Mostrar/ocultar botão
+        window.onscroll = function() {
+            const btn = document.querySelector('.topo-btn');
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        // Navegação suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
